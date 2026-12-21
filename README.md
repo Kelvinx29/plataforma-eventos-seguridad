@@ -117,8 +117,23 @@ O ejecutar desde el Explorador de pruebas de Visual Studio.
 
 ## Capturas
 
-> Pendiente: agregar capturas de las pantallas principales en `docs/screenshots/`.
-> El sistema se ejecuta localmente con Visual Studio + SQL Server.
+Capturas reales tomadas ejecutando el sistema localmente con IIS Express y SQL Server (LocalDB).
+
+| Panel de seguridad | Eventos de seguridad |
+|---|---|
+| ![Panel](docs/screenshots/eventos-dashboard.png) | ![Eventos](docs/screenshots/eventos-eventos.png) |
+
+| Motor de detección | Alertas |
+|---|---|
+| ![Análisis](docs/screenshots/eventos-analisis.png) | ![Alertas](docs/screenshots/eventos-alertas.png) |
+
+| Incidentes | Reglas y parámetros |
+|---|---|
+| ![Incidentes](docs/screenshots/eventos-incidentes.png) | ![Reglas](docs/screenshots/eventos-reglas.png) |
+
+| Auditoría | Inicio de sesión |
+|---|---|
+| ![Auditoría](docs/screenshots/eventos-auditoria.png) | ![Login](docs/screenshots/eventos-login.png) |
 
 ## Autor
 
