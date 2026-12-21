@@ -1,0 +1,29 @@
+# Dependencias y compilación .NET
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userprefs
+.vs/
+TestResults/
+*.trx
+*.coverage
+_ReSharper*/
+
+# Configuración local con credenciales
+*.local.config
+.env
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+temp/
+
+# Sistema operativo / editores
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+.idea/

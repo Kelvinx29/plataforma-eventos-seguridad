@@ -1,0 +1,217 @@
+﻿/* =========================================================================
+   Plataforma de análisis de eventos de seguridad — tema oscuro (Fase 5).
+   Paleta: fondo #0d1117, paneles #161b22, bordes #30363d, texto #e6edf3,
+   acento #58a6ff, éxito #3fb950, alerta #d29922, crítico #f85149.
+   ========================================================================= */
+
+:root {
+    --fondo: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2129;
+    --borde: #30363d;
+    --texto: #e6edf3;
+    --texto-tenue: #8b949e;
+    --acento: #58a6ff;
+    --exito: #3fb950;
+    --alerta: #d29922;
+    --critico: #f85149;
+    --radio: 8px;
+}
+
+html, body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    min-height: 100%;
+}
+
+a { color: var(--acento); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ------------------------------ Navegación ------------------------------ */
+.navbar-oscuro {
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--borde);
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.navbar-oscuro .marca {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--texto);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.navbar-oscuro .marca span { color: var(--acento); }
+.navbar-oscuro nav { display: flex; gap: 0.2rem; flex-wrap: wrap; flex: 1; }
+.navbar-oscuro nav a {
+    color: var(--texto-tenue);
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+.navbar-oscuro nav a:hover { color: var(--texto); background-color: var(--panel-2); text-decoration: none; }
+.navbar-oscuro nav a.activo { color: var(--texto); background-color: var(--panel-2); }
+.nav-separador { color: var(--borde); padding: 0 0.2rem; }
+.nav-sesion { color: var(--texto-tenue); font-size: 0.85rem; white-space: nowrap; }
+.nav-sesion .rol { color: var(--acento); }
+.nav-sesion a { margin-left: 0.6rem; color: var(--critico); }
+
+.contenido { max-width: 1280px; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; }
+
+/* ------------------------------ Encabezados ----------------------------- */
+h1 { font-size: 1.5rem; font-weight: 650; margin: 0 0 0.3rem; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 1.6rem 0 0.7rem; color: var(--texto); }
+.subtitulo { color: var(--texto-tenue); margin: 0 0 1.2rem; font-size: 0.92rem; }
+
+/* -------------------------------- Paneles -------------------------------- */
+.panel {
+    background-color: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.1rem;
+}
+.panel-titulo { font-weight: 600; margin: 0 0 0.8rem; font-size: 1rem; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin-bottom: 1.2rem; }
+.tarjeta {
+    background-color: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 0.9rem 1rem;
+}
+.tarjeta .valor { font-size: 1.9rem; font-weight: 700; }
+.tarjeta .etiqueta { color: var(--texto-tenue); font-size: 0.85rem; margin-top: 0.15rem; }
+.tarjeta.acento .valor { color: var(--acento); }
+.tarjeta.alerta .valor { color: var(--alerta); }
+.tarjeta.critico .valor { color: var(--critico); }
+.tarjeta.exito .valor { color: var(--exito); }
+
+/* ------------------------------ Formularios ------------------------------ */
+.campo { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.7rem; }
+.campo label { font-size: 0.83rem; color: var(--texto-tenue); }
+input[type="text"], input[type="password"], input[type="datetime-local"], input[type="date"],
+select, textarea {
+    background-color: var(--fondo);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    border-radius: 6px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.92rem;
+    font-family: inherit;
+    max-width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--acento); border-color: var(--acento); }
+textarea { min-height: 70px; resize: vertical; }
+
+.fila-form { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: flex-end; }
+.fila-form .campo { flex: 1; min-width: 170px; margin-bottom: 0.2rem; }
+
+.btn {
+    display: inline-block;
+    background-color: var(--acento);
+    color: #041018;
+    border: none;
+    border-radius: 6px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn-secundario { background-color: var(--panel-2); color: var(--texto); border: 1px solid var(--borde); }
+.btn-peligro { background-color: var(--critico); color: #1a0505; }
+.btn-exito { background-color: var(--exito); color: #05200c; }
+.btn-mini { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* -------------------------------- Tablas --------------------------------- */
+.tabla-oscuro { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.tabla-oscuro th {
+    text-align: left;
+    color: var(--texto-tenue);
+    font-weight: 600;
+    border-bottom: 1px solid var(--borde);
+    padding: 0.5rem 0.6rem;
+    white-space: nowrap;
+}
+.tabla-oscuro td { border-bottom: 1px solid var(--borde); padding: 0.45rem 0.6rem; vertical-align: top; }
+.tabla-oscuro tr:hover td { background-color: var(--panel-2); }
+.tabla-oscuro .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------- Estados --------------------------------- */
+.mensaje { border-radius: 6px; padding: 0.6rem 0.85rem; margin: 0.7rem 0; font-size: 0.9rem; }
+.mensaje-ok { background-color: rgba(63, 185, 80, 0.12); border: 1px solid var(--exito); color: var(--exito); }
+.mensaje-error { background-color: rgba(248, 81, 73, 0.12); border: 1px solid var(--critico); color: var(--critico); }
+.mensaje-info { background-color: rgba(88, 166, 255, 0.1); border: 1px solid var(--acento); color: var(--acento); }
+
+.insignia { display: inline-block; border-radius: 20px; padding: 0.1rem 0.6rem; font-size: 0.76rem; font-weight: 600; }
+.insignia-bajo { background-color: rgba(63,185,80,.15); color: var(--exito); }
+.insignia-medio { background-color: rgba(210,153,34,.15); color: var(--alerta); }
+.insignia-alto, .insignia-alta { background-color: rgba(248,81,73,.15); color: var(--critico); }
+.insignia-critico, .insignia-critica { background-color: rgba(248,81,73,.28); color: #ffb1ab; }
+.insignia-nueva { background-color: rgba(88,166,255,.15); color: var(--acento); }
+.insignia-neutra { background-color: var(--panel-2); color: var(--texto-tenue); }
+
+/* -------------------------------- Gráficos ------------------------------- */
+.graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.canvas-caja { position: relative; height: 260px; }
+
+/* ------------------------- Timeline de incidentes ------------------------ */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { border-left: 2px solid var(--borde); padding: 0.2rem 0 0.9rem 1rem; position: relative; }
+.timeline li::before {
+    content: ""; position: absolute; left: -5px; top: 0.45rem;
+    width: 8px; height: 8px; border-radius: 50%; background-color: var(--acento);
+}
+.timeline .fecha { color: var(--texto-tenue); font-size: 0.78rem; }
+.timeline .detalle { font-size: 0.88rem; }
+
+/* ------------------------------ Páginas de error ------------------------- */
+.pagina-error {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; margin: 0;
+}
+.tarjeta-error {
+    background-color: var(--panel); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 2.2rem 2.6rem; max-width: 460px; text-align: center;
+}
+.error-codigo { font-size: 3.2rem; font-weight: 800; color: var(--critico); margin: 0; }
+.codigo-correlacion {
+    font-family: Consolas, monospace; background-color: var(--fondo);
+    border: 1px solid var(--borde); border-radius: 6px;
+    padding: 0.4rem 0.8rem; display: inline-block; color: var(--alerta);
+}
+
+/* --------------------------------- Login --------------------------------- */
+.pagina-login {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; margin: 0;
+}
+.tarjeta-login {
+    background-color: var(--panel); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 2rem 2.2rem; width: 100%; max-width: 400px;
+}
+.tarjeta-login h1 { text-align: center; margin-bottom: 0.2rem; }
+.tarjeta-login .marca-login { text-align: center; color: var(--texto-tenue); font-size: 0.86rem; margin-bottom: 1.4rem; }
+.tarjeta-login .btn { width: 100%; margin-top: 0.5rem; }
+.credenciales-demo { margin-top: 1.2rem; font-size: 0.78rem; color: var(--texto-tenue); }
+.credenciales-demo code { color: var(--texto); background-color: var(--fondo); padding: 0.05rem 0.3rem; border-radius: 4px; }
+
+/* ------------------------------ Paginación ------------------------------- */
+.paginacion { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.8rem; font-size: 0.85rem; color: var(--texto-tenue); }
+.paginacion .btn-mini { min-width: 30px; }
+.paginacion .actual { color: var(--texto); font-weight: 700; }
+
+footer.pie { border-top: 1px solid var(--borde); color: var(--texto-tenue); font-size: 0.8rem; padding-top: 0.9rem; margin-top: 2rem; }
+
+/* GridViews de ASP.NET sin bordes del tema ASP por defecto */
+.grid-asp { border: 0 !important; }
+.grid-asp > tr > th, .grid-asp > tbody > tr > th,
+.grid-asp > tr > td, .grid-asp > tbody > tr > td { border: 0 !important; }
